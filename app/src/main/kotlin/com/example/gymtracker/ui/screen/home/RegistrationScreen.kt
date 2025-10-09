@@ -1,5 +1,6 @@
 package com.example.gymtracker.ui.screen.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -7,53 +8,55 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.gymtracker.R
 
 @Composable
-fun RegistrationScreen(onBack: () -> Unit = {}) {
+fun RegistrationScreen(
+    onBack: () -> Unit = {},
+    onGoogleSignIn: () -> Unit = {} // callback khi nhấn nút Google
+) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Background image
+        // Ảnh nền
         Image(
-            painter = painterResource(id = com.example.gymtracker.R.drawable.bg),
+            painter = painterResource(id = R.drawable.bg),
             contentDescription = "bg",
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
 
-        // Optional dark overlay for contrast
+        // Lớp phủ tối
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(Color.Black.copy(alpha = 0.25f))
         )
 
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
                     .offset(y = 40.dp)
             ) {
-
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
@@ -76,7 +79,7 @@ fun RegistrationScreen(onBack: () -> Unit = {}) {
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
-                    placeholder = { Text("Yourusername") },
+                    placeholder = { Text("Your username") },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 6.dp)
@@ -122,6 +125,7 @@ fun RegistrationScreen(onBack: () -> Unit = {}) {
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                // Nút Sign in
                 Button(
                     onClick = { /* handle sign in */ },
                     modifier = Modifier
@@ -129,23 +133,49 @@ fun RegistrationScreen(onBack: () -> Unit = {}) {
                         .height(52.dp),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text(text = "Sign in", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                    Text(text = "Sign in", fontWeight = FontWeight.Bold)
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                // Nút Google (nằm dưới Sign in)
+                OutlinedButton(
+                    onClick = { onGoogleSignIn() },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_google),
+                        contentDescription = "Google icon",
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Sign in with Google",
+                        color = Color.Black,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Nút Guest (nằm cuối cùng)
                 OutlinedButton(
                     onClick = { /* guest action */ },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
-                        .background(Color.White.copy(alpha = 0.3f), shape = RoundedCornerShape(8.dp)),
-                    shape = RoundedCornerShape(8.dp)
+                        .height(52.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    border = BorderStroke(1.dp, Color.White)
                 ) {
-                    Icon(imageVector = Icons.Default.Person, contentDescription = "guest")
+                    Icon(imageVector = Icons.Default.Person, contentDescription = "guest", tint = Color.White)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Using as a guest", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                    Text(text = "Using as a guest", fontWeight = FontWeight.Bold, color = Color.White)
                 }
+
             }
         }
     }

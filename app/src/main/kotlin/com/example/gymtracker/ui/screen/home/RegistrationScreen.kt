@@ -13,6 +13,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.*
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -25,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun RegistrationScreen(onBack: () -> Unit = {}) {
+fun RegistrationScreen(onBack: () -> Unit = {}, onLoginSuccess: () -> Unit = {}) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
@@ -122,8 +124,13 @@ fun RegistrationScreen(onBack: () -> Unit = {}) {
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                val ctx = LocalContext.current
                 Button(
-                    onClick = { /* handle sign in */ },
+                    onClick = {
+                        // persist a simple logged-in flag
+                        ctx.getSharedPreferences("app_prefs", Context.MODE_PRIVATE).edit().putBoolean("isLoggedIn", true).apply()
+                        onLoginSuccess()
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
@@ -135,7 +142,7 @@ fun RegistrationScreen(onBack: () -> Unit = {}) {
                 Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedButton(
-                    onClick = { /* guest action */ },
+                    onClick = { /* guest action */ onLoginSuccess() },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp)

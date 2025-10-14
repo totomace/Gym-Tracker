@@ -53,8 +53,8 @@ fun MainScreen() {
         // Navigation state
         var selectedTab by remember { mutableStateOf(MainTab.HOME) }
 
-        // Content area that swaps per tab
-        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+        // Content area that swaps per tab (nudge down a little)
+        Box(modifier = Modifier.weight(1f).fillMaxWidth().padding(top = 12.dp)) {
             when (selectedTab) {
                 MainTab.HOME -> HomeContent()
                 MainTab.FOOD -> FoodScreen()
